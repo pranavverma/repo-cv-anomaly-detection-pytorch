@@ -1,0 +1,29 @@
+model:
+  in_channels: 3
+  base_filters: 64
+  image_size: 128
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.0002
+  weight_decay: 0.00001
+  checkpoint_dir: checkpoints
+  log_interval: 10
+  early_stopping_patience: 15
+
+data:
+  train_dir: data/train/good
+  test_dir: data/test
+  num_workers: 4
+  val_split: 0.1
+
+inference:
+  # leave null to auto-compute from validation set after training
+  threshold: null
+  percentile: 95
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  model_path: checkpoints/best_model.pth
